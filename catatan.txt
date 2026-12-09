@@ -1,0 +1,45 @@
+Tanggal 18 november 2026 :
+==========================
+
+- installasi projek dan installasi kebutuhan package atau library 
+
+Berikut adalah daftar *package* esensial yang wajib Anda instal di Laravel untuk membangun *backend* SIAKAD berskala besar, lengkap dengan perintah Composer-nya.
+
+**1. Keamanan & Hak Akses (Security & RBAC)**
+
+* **Spatie Laravel Permission:** *Package* standar industri untuk mengelola *Role* (Superadmin, Kaprodi, Dosen, Mahasiswa) dan *Permission* secara dinamis di database.
+`composer require spatie/laravel-permission`
+* **Laravel Sanctum:** Untuk mengamankan API menggunakan sistem *token* (biasanya sudah otomatis terinstal di Laravel terbaru, namun pastikan sudah aktif untuk autentikasi ke React JS).
+`composer require laravel/sanctum`
+
+**2. Arsitektur & Modularitas (Maintainability)**
+
+* **Laravel Modules (Nwidart):** Sangat krusial untuk proyek besar. *Package* ini memungkinkan Anda memecah folder aplikasi menjadi modul-modul independen (misal: `Modules/Akademik`, `Modules/Keuangan`, `Modules/PDDIKTI`), masing-masing dengan Controller, Model, dan Route sendiri.
+`composer require nwidart/laravel-modules`
+
+**3. Performa & Background Processing (Skalabilitas)**
+
+* **Laravel Horizon:** *Dashboard* resmi Laravel untuk memonitor antrean (*Queue*) yang menggunakan Redis. Wajib digunakan untuk menangani proses berat seperti sinkronisasi ribuan data ke API PDDIKTI di belakang layar (*background job*) tanpa membuat *request timeout*.
+`composer require laravel/horizon`
+* **Predis:** *Client* murni PHP untuk Redis. (Catatan: Jika server Anda sudah terinstal ekstensi PHP `phpredis`, Anda tidak wajib menginstal ini, tetapi sangat aman untuk ditambahkan sebagai *fallback*).
+`composer require predis/predis`
+
+**4. Dokumentasi API (Kolaborasi Backend & Frontend)**
+
+* **Scribe:** *Package* terbaik dan paling mudah untuk men-*generate* dokumentasi API secara otomatis berdasarkan *route* dan komentar kode Anda. Ini akan menjadi "buku panduan" wajib untuk Anda saat mengembangkan *frontend* React JS.
+`composer require --dev knuckleswtf/scribe`
+* **L5-Swagger (Alternatif):** Jika Anda lebih memilih format standar industri OpenAPI/Swagger alih-alih Scribe.
+`composer require darkaonline/l5-swagger`
+
+**5. Utilitas Data (Kebutuhan Khas SIAKAD)**
+
+* **Laravel Excel (Maatwebsite):** SIAKAD tidak akan lepas dari kebutuhan *Import* dan *Export* data massal (misalnya: Dosen mengunggah nilai via file Excel, atau Prodi mengekspor daftar KRS). *Package* ini adalah yang paling tangguh untuk menangani file *spreadsheet* di Laravel.
+`composer require maatwebsite/excel`
+
+Sebagai fondasi awal, Anda bisa menjalankan perintah ini untuk menginstal semua *package* utamanya sekaligus:
+`composer require spatie/laravel-permission nwidart/laravel-modules laravel/horizon maatwebsite/excel`
+Lalu untuk dokumentasi API (hanya di *environment development*):
+`composer require --dev knuckleswtf/scribe`
+
+* Migration tabel : user, role, permission, menu
+
